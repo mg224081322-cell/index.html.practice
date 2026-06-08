@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>윤지의 1분 일상 심리학 사전</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* --- Pinterest 공식 디자인 시스템 토큰 반영 --- */
+    :root {
+      --primary: #e60023;          /* Pinterest Red */
+      --primary-pressed: #cc001f;
+      --canvas: #ffffff;           /* True White */
+      --surface-card: #f6f6f3;     /* 부드러운 크림색 카드 배경 */
+      --ink: #000000;
+      --mute: #62625b;
+      --hairline: #dadad3;
+
+      --rounded-md: 16px;          /* 핀터레스트 시그니처 곡률 */
+      --rounded-full: 9999px;      /* 알약(Pill) 모양 곡률 */
+      
+      --spacing-sm: 8px;           /* 핀터레스트 특유의 촘촘한 8px 카드 간격 */
+      --spacing-xl: 24px;
+      --spacing-section: 64px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--canvas);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--spacing-xl);
+    }
+
+    /* 상단 네비게이션 */
+    .primary-nav {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: var(--canvas);
+      border-bottom: 1px solid var(--hairline);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-logo {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: -0.5px;
+    }
+
+    /* 버튼 스타일 (디자인 가이드라인에 맞춰 그림자 없음) */
+    .button-primary {
+      background-color: var(--primary);
+      color: var(--canvas);
+      padding: 10px 16px;
+      border-radius: var(--rounded-md);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color 0.2s;
+    }
+    .button-primary:hover {
+      background-color: var(--primary-pressed);
+    }
+
+    /* 히어로 섹션 (Pin Sans 스타일의 자간 -1.2px 적용) */
+    .hero {
+      padding: var(--spacing-section) 0 32px 0;
+    }
+
+    .display-xl {
+      font-size: 56px;
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -1.2px;
+      margin-bottom: 16px;
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      color: var(--mute);
+    }
+
+    /* 필터 칩 영역 (Pill 스타일) */
+    .filter-container {
+      margin-bottom: var(--spacing-xl);
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-chip {
+      background-color: var(--surface-card);
+      color: var(--ink);
+      padding: 10px 18px;
+      border-radius: var(--rounded-full);
+      font-size: 14px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-chip.active {
+      background-color: var(--ink);
+      color: var(--canvas);
+    }
+
+    /* 핀터레스트식 촘촘한 카드 그리드 (8px 가터) */
+    .pin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: var(--spacing-sm); /* 8px 마진 규칙 */
+      margin-bottom: var(--spacing-section);
+    }
+
+    /* 카드 디자인 (그림자 절대 없음, 16px 라운드, 부드러운 크림색) */
+    .pin-card {
+      background-color: var(--surface-card);
+      border-radius: var(--rounded-md);
+      padding: var(--spacing-xl);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 200px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .psych-name {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.5px;
+    }
+
+    .category-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--mute);
+      background-color: rgba(0, 0, 0, 0.05);
+      padding: 4px 8px;
+      border-radius: var(--rounded-full);
+    }
+
+    .card-body {
+      font-size: 15px;
+      color: var(--body);
+      word-break: keep-all;
+      flex-grow: 1;
+    }
+
+    .example-text {
+      font-size: 13px;
+      color: var(--mute);
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--hairline);
+    }
+
+    /* 하단 푸터 */
+    .footer {
+      padding: 32px 0;
+      border-top: 1px solid var(--hairline);
+      text-align: center;
+      font-size: 13px;
+      color: var(--mute);
+    }
+
+    /* 반응형 화면 처리 */
+    @media (max-width: 768px) {
+      .display-xl { font-size: 38px; }
+      .pin-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+    }
+    @media (max-width: 480px) {
+      .display-xl { font-size: 32px; }
+      .pin-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="primary-nav container">
+    <div class="nav-logo">1-Min Psych.</div>
+    <a href="mailto:mg224081322@gvcs-mg.org" class="button-primary">질문하기</a>
+  </nav>
+
+  <header class="hero container">
+    <h1 class="display-xl">하루 1분<br>일상 심리학 사전</h1>
+    <p class="hero-sub">11학년 2반 김윤지가 일상 속 행동과 선택들을 심리학의 시선으로 짧게 기록합니다.</p>
+  </header>
+
+  <div class="container">
+    <div class="filter-container">
+      <button class="filter-chip active" onclick="filterCategory('all')">전체보기</button>
+      <button class="filter-chip" onclick="filterCategory('relation')">👥 인간관계</button>
+      <button class="filter-chip" onclick="filterCategory('buying')">🛍️ 소비·마케팅</button>
+      <button class="filter-chip" onclick="filterCategory('mind')">🧠 생각·마음</button>
+    </div>
+  </div>
+
+  <main class="container">
+    <div class="pin-grid" id="pinGrid">
+      
+      <div class="pin-card" data-category="relation">
+        <div class="card-header">
+          <span class="psych-name">방관자 효과</span>
+          <span class="category-tag">인간관계</span>
+        </div>
+        <p class="card-body">주위에 사람이 많을수록 어려움에 처한 사람을 돕지 않게 되는 현상입니다. '내가 아니어도 누군가 하겠지'라는 책임 분산 때문에 발생합니다.</p>
+        <p class="example-text">💡 예시: 단톡방에 "아무나 대답 좀 해줘"라고 하면 다들 읽기만 하고 톡 안 하는 이유</p>
+      </div>
+
+      <div class="pin-card" data-category="buying">
+        <div class="card-header">
+          <span class="psych-name">디드로 효과</span>
+          <span class="category-tag">소비</span>
+        </div>
+        <p class="card-body">하나의 물건을 새로 사면, 그것과 어울리는 다른 물건들을 계속해서 세트로 구매하게 되는 현상입니다.</p>
+        <p class="example-text">💡 예시: 아이패드를 사고 나니 애플펜슬, 케이스, 파우치까지 세트로 다 사버리는 과정</p>
+      </div>
+
+      <div class="pin-card" data-category="mind">
+        <div class="card-header">
+          <span class="psych-name">바넘 효과</span>
+          <span class="category-tag">생각</span>
+        </div>
+        <p class="card-body">누구에게나 해당할 수 있는 아주 일반적이고 애매한 성격 묘사를 들었을 때, 오직 '나만을 위한 이야기'라고 믿는 심리적 경향입니다.</p>
+        <p class="example-text">💡 예시: 성격 심리테스트나 별자리 운세를 보며 "헐 이거 딱 내 얘긴데?" 하고 소름 돋아 할 때</p>
+      </div>
+
+      <div class="pin-card" data-category="relation">
+        <div class="card-header">
+          <span class="psych-name">후광 효과</span>
+          <span class="category-tag">인간관계</span>
+        </div>
+        <p class="card-body">어떤 사람의 한 가지 두드러진 긍정적 특징(예: 외모나 학벌) 때문에, 그 사람의 다른 모든 면까지 좋게 평가해 버리는 오류입니다.</p>
+        <p class="example-text">💡 예시: 글씨체가 아주 바르고 예쁜 친구를 보면 왠지 성격도 엄청 착하고 공부도 잘할 것 같은 느낌</p>
+      </div>
+
+      <div class="pin-card" data-category="buying">
+        <div class="card-header">
+          <span class="psych-name">손실 회피 경향</span>
+          <span class="category-tag">소비</span>
+        </div>
+        <p class="card-body">사람들은 무언가를 얻었을 때의 기쁨보다, 가지고 있던 것을 잃어버렸을 때의 상실감과 고통을 훨씬 더 크게 느끼는 본능을 가지고 있습니다.</p>
+        <p class="example-text">💡 예시: "이 혜택을 놓치지 마세요!"나 "오늘 마감 쿠폰"이라는 문구를 보면 필요 없어도 결제하게 되는 심리</p>
+      </div>
+
+      <div class="pin-card" data-category="mind">
+        <div class="card-header">
+          <span class="psych-name">계획 오류</span>
+          <span class="category-tag">생각</span>
+        </div>
+        <p class="card-body">어떤 일을 끝내는 데 걸리는 시간을 예측할 때, 자신의 능력을 낙관적으로 과대평가하여 항상 계획보다 늦어지는 현상입니다.</p>
+        <p class="example-text">💡 예시: "시험공부? 주말 동안 3과목 다 끝낼 수 있음" 해놓고 막상 주말 내내 1과목도 제대로 못 끝낼 때</p>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer container">
+    <p>© 2026 김윤지. 1-Minute Psychology Dictionary Based on Pinterest UX.</p>
+  </footer>
+
+  <script>
+    function filterCategory(category) {
+      // 칩 활성화 상태 토글
+      const chips = document.querySelectorAll('.filter-chip');
+      chips.forEach(chip => chip.classList.remove('active'));
+      event.target.classList.add('active');
+
+      // 카드 가시성 토글
+      const cards = document.querySelectorAll('.pin-card');
+      cards.forEach(card => {
+        if (category === 'all' || card.getAttribute('data-category') === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
